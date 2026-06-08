@@ -1,0 +1,13 @@
+Assignment 3: Design Plan 
+
+1. Create VPC (done)
+2. Create Subnet (done)
+3. Create Igw => attach to VPC (done)
+4. Create Instances 
+5. Create NAT gateways + Elastic IP attach Instances(done)
+6. Create Subnet Group => RDS (done)
+7. (recheck) Routing, Security Group, IP, CIDR, NACLs(configuring)
+8. RDS connect ()
+9. Applying code to RDS()
+
+

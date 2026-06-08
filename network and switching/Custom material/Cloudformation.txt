@@ -1,0 +1,155 @@
+Description: >
+This template for testing AWS Cloudformation.
+
+
+Parameters:
+
+PublicSubnet1CIDR:
+Description: public subnet 1.
+Type:String
+Default: 10.0.1.0/24
+
+PrivateSubnet1CIDR:
+Description: Private subnet 1.
+Type: String
+Default: 10.0.2.0/24
+
+PublicSubnet2CIDR:
+Description: public subnet 2.
+Type:String
+Default: 10.0.3.0/24
+
+PrivateSubnet2CIDR:
+Description: Private subnet 2.
+Type: String
+Default: 10.0.4.0/24
+
+PrivateSubnet3CIDR:
+Description: Private subnet 3.
+Type: String
+Default: 10.0.5.0/24
+
+PrivateSubne41CIDR:
+Description: Private subnet 4.
+Type: String
+Default: 10.0.6.0/24
+
+
+
+VpcCIDR:
+Description: VPC.
+Type: String
+Default: 10.0.0.0/16
+
+Resources:
+
+MyVPC:
+ Type: string
+ Properties:
+ Cidrblock: !Ref VpcCIDR
+ Tag:
+  Key: Name
+  Value: Custom VPC
+
+
+InternetGateway:
+ Type: 'AWS::EC2::InternetGateway' 
+ Properties: 
+ Tag: 
+  Key: Name
+  Value: Igw
+
+
+GatewayToInternet:
+
+ Type:'AWS::EC2::VPCGatewayAttachment'
+ Properties:
+ VpcId: !Ref MyVPC
+ InternetGatewayId: !Ref InternetGateway
+
+
+PublicSubnet1:
+ Type: 'AWS::EC2::Subnet'
+ Properties:
+ VpcId:!Ref MyVPC
+ AvailabilityZone: !Select [ 0, !GetAZs ]
+ CidrBlock: !Ref PublicSubnet1CIDR
+ MapPublicIpOnLaunch: True
+ Tag:
+ Key: Name
+ Value: Public Subnet 1
+
+PrivateSubnet1:
+ Type: 'AWS::EC2::Subnet'
+ Properties:
+ VpcId: !Ref MyVPC
+ AvailabilityZone: !Seclect [0, !GetAZs ]
+ CidrBlock:!Ref PrivateSubnet1CIDR
+ MapPublicOnLaunch: False
+ Tags: 
+  Key: Name
+  Value: Private Subnet 1
+
+PublicSubnet2:
+ Type: 'AWS::EC2::Subnet'
+ Properties:
+ VpcId:!Ref MyVPC
+ AvailabilityZone: !Select [ 0, !GetAZs ]
+ CidrBlock: !Ref PublicSubnet2CIDR
+ MapPublicIpOnLaunch: True
+ Tag:
+ Key: Name
+ Value: Public Subnet 2
+
+PrivateSubnet2:
+ Type: 'AWS::EC2::Subnet'
+ Properties:
+ VpcId: !Ref MyVPC
+ AvailabilityZone: !Seclect [0, !GetAZs ]
+ CidrBlock:!Ref PrivateSubnet2CIDR
+ MapPublicOnLaunch: False
+ Tags: 
+  Key: Name
+  Value: Private Subnet 2
+
+PrivateSubnet3:
+ Type: 'AWS::EC2::Subnet'
+ Properties:
+ VpcId: !Ref MyVPC
+ AvailabilityZone: !Seclect [0, !GetAZs ]
+ CidrBlock:!Ref PrivateSubnet3CIDR
+ MapPublicOnLaunch: False
+ Tags: 
+  Key: Name
+  Value: Private Subnet 3
+
+PrivateSubnet4:
+ Type: 'AWS::EC2::Subnet'
+ Properties:
+ VpcId: !Ref MyVPC
+ AvailabilityZone: !Seclect [0, !GetAZs ]
+ CidrBlock:!Ref PrivateSubnet4CIDR
+ MapPublicOnLaunch: False
+ Tags: 
+  Key: Name
+  Value: Private Subnet 4
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+ 
+
+
+
+
+
